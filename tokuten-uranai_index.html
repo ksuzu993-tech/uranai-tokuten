@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>特典ページ — すずき</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0815; --bg2:rgba(26,18,46,.62); --bg3:rgba(40,28,68,.72);
+    --line:rgba(170,140,230,.2); --line2:rgba(170,140,230,.36);
+    --text:#f1ecfb; --text2:#b0a4c8; --text3:#6a5e88;
+    --purple:#b07cff; --pink:#ff8fd0; --gold:#e7c46b; --blue:#7c9cff; --mint:#36e6c0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:"Noto Sans JP",sans-serif;line-height:1.85;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;min-height:100vh}
+  #field{position:fixed;inset:0;z-index:0;display:block}
+  body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(circle at 50% 26%,transparent 30%,rgba(10,8,21,.5) 76%,rgba(10,8,21,.92) 100%)}
+  .wrap{max-width:640px;margin:0 auto;padding:0 22px;position:relative;z-index:3}
+  .serif{font-family:"Shippori Mincho",serif}
+
+  /* ヘッダー */
+  .head{padding:72px 0 36px;text-align:center}
+  .badge{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(120deg,var(--gold),var(--pink));
+    color:#1a0f00;font-weight:700;font-size:12px;letter-spacing:.1em;padding:8px 18px;border-radius:999px;margin-bottom:26px;
+    opacity:0;animation:fade .9s .15s forwards}
+  .head h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(30px,7vw,48px);line-height:1.32;margin-bottom:18px;
+    opacity:0;animation:fade .9s .3s forwards}
+  .head h1 .grad{background:linear-gradient(110deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(176,124,255,.4))}
+  .head p{font-size:15.5px;color:var(--text2);max-width:40ch;margin:0 auto;opacity:0;animation:fade .9s .45s forwards}
+  @keyframes fade{to{opacity:1}}
+
+  /* セクション見出し */
+  .shead{font-family:"Inter",sans-serif;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--purple);margin:44px 0 18px;display:flex;align-items:center;gap:12px}
+  .shead .ln{height:1px;flex:1;background:linear-gradient(90deg,var(--line2),transparent)}
+
+  /* コンテンツカード */
+  .cards{display:flex;flex-direction:column;gap:14px}
+  .card{display:flex;align-items:center;gap:18px;text-decoration:none;color:inherit;
+    background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px 22px;backdrop-filter:blur(14px);
+    transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ac);transform:scaleY(0);transform-origin:top;transition:transform .3s}
+  .card:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+  .card:hover::before{transform:scaleY(1)}
+  .card .ic{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;font-size:32px;flex-shrink:0;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);box-shadow:0 0 30px var(--acg)}
+  .card .body{flex:1;min-width:0}
+  .card .ttl{font-weight:700;font-size:18px;margin-bottom:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card .tag{font-family:"Inter",sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:999px;color:#1a0f2e}
+  .card .desc{font-size:13.5px;color:var(--text2);line-height:1.55}
+  .card .arrow{font-size:20px;color:var(--text3);flex-shrink:0;transition:transform .25s,color .25s}
+  .card:hover .arrow{transform:translateX(4px);color:var(--ac)}
+  .card.soon{opacity:.55;pointer-events:none}
+  .card.soon .arrow{content:""}
+
+  .note{font-size:12px;color:var(--text3);text-align:center;margin:40px 0 70px;line-height:1.7;
+    border-top:1px solid rgba(170,140,230,.12);padding-top:24px}
+  @media (prefers-reduced-motion:reduce){#field{display:none}*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="field"></canvas>
+
+<div class="head">
+  <div class="wrap">
+    <span class="badge">🎁 ご購入ありがとうございます</span>
+    <h1 class="serif">あなただけの<br><span class="grad">特典ページ</span>へ、ようこそ。</h1>
+    <p>ここから、診断や占いを好きなだけ体験できます。気になるものをタップしてください。</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 体験コンテンツ -->
+  <div class="shead">体験コンテンツ<span class="ln"></span></div>
+  <div class="cards">
+    <a class="card" style="--ac:#5fa0ff;--acg:rgba(95,160,255,.3)" href="https://ksuzu993-tech.github.io/shukatsu-shindan/">
+      <div class="ic">✨</div>
+      <div class="body">
+        <div class="ttl">強み診断<span class="tag" style="background:linear-gradient(120deg,#5fa0ff,#36e6c0)">人気</span></div>
+        <div class="desc">20問であなたの働き方を5軸で可視化。面接でそのまま使える言葉に。</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="card" style="--ac:#b07cff;--acg:rgba(176,124,255,.3)" href="https://ksuzu993-tech.github.io/uranai/">
+      <div class="ic">🔮</div>
+      <div class="body">
+        <div class="ttl">星詠み占い</div>
+        <div class="desc">生年月日から、あなたの本質と今日の運勢を読み解きます。</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <div class="card soon" style="--ac:#e7c46b;--acg:rgba(231,196,107,.25)">
+      <div class="ic">🌙</div>
+      <div class="body">
+        <div class="ttl">恋愛・相性占い<span class="tag" style="background:#6a5e88;color:#fff">準備中</span></div>
+        <div class="desc">近日公開。お楽しみに。</div>
+      </div>
+      <span class="arrow"></span>
+    </div>
+  </div>
+
+  <!-- もっと深く -->
+  <div class="shead">もっと深く知りたい方へ<span class="ln"></span></div>
+  <div class="cards">
+    <a class="card" style="--ac:#e7c46b;--acg:rgba(231,196,107,.28)" href="https://ksuzu993-tech.github.io/gakushu/">
+      <div class="ic">📕</div>
+      <div class="body">
+        <div class="ttl">Brain で学ぶ</div>
+        <div class="desc">この占いを自分でも使いこなしたい方へ。プロンプトを公開中。</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="card" style="--ac:#36e6c0;--acg:rgba(54,230,192,.28)" href="https://note.com">
+      <div class="ic">📝</div>
+      <div class="body">
+        <div class="ttl">note の記事</div>
+        <div class="desc">占い・AI活用のノウハウを発信しています。</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+
+  <p class="note">このページはBrain特典の総合窓口です。コンテンツは順次追加していきます。<br>各体験の結果はどこにも保存・送信されません。</p>
+</div>
+
+<script>
+(function(){
+  const cv=document.getElementById('field'),ctx=cv.getContext('2d');
+  let W,H,DPR,ps=[],mouse={x:-999,y:-999,on:false};
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function size(){DPR=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';}
+  function make(){let n=Math.max(40,Math.min(reduce?40:100,Math.round(innerWidth*innerHeight/18000)));ps=[];for(let i=0;i<n;i++)ps.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.16*DPR,vy:(Math.random()-.5)*.16*DPR,r:(Math.random()*1.5+.6)*DPR,tw:Math.random()*6.28});}
+  const C={r:176,g:124,b:255};
+  function step(){ctx.clearRect(0,0,W,H);const L=120*DPR;
+    for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.tw+=.02;if(p.x<0)p.x+=W;if(p.x>W)p.x-=W;if(p.y<0)p.y+=H;if(p.y>H)p.y-=H;
+      if(mouse.on){const dx=p.x-mouse.x*DPR,dy=p.y-mouse.y*DPR,d2=dx*dx+dy*dy,R=130*DPR;if(d2<R*R){const d=Math.sqrt(d2)||1,fr=(R-d)/R*1.4;p.x+=dx/d*fr*2;p.y+=dy/d*fr*2;}}
+      const a=.5+Math.sin(p.tw)*.35;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fillStyle=`rgba(${C.r},${C.g},${C.b},${a})`;ctx.fill();}
+    for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const a=ps[i],b=ps[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;if(d2<L*L){const al=(1-Math.sqrt(d2)/L)*.18;ctx.strokeStyle=`rgba(${C.r},${C.g},${C.b},${al})`;ctx.lineWidth=DPR*.6;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
+    requestAnimationFrame(step);}
+  addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true;});
+  addEventListener('mouseout',()=>mouse.on=false);
+  addEventListener('touchmove',e=>{if(e.touches[0]){mouse.x=e.touches[0].clientX;mouse.y=e.touches[0].clientY;mouse.on=true;}},{passive:true});
+  addEventListener('touchend',()=>mouse.on=false);
+  addEventListener('resize',()=>{size();make();});
+  size();make();if(!reduce)step();
+})();
+</script>
+</body>
+</html>
